@@ -7,7 +7,7 @@ test('acepta una historia válida asignada a un sprint existente y marcada como 
     sprints: example.sprints,
     tasks: [{ ...example.tasks[0], status: 'done' }]
   }
-  assert.equal(validate(data), 'error-intencional')
+  assert.equal(validate(data), undefined)
 })
 
 test('rechaza una historia asignada a un sprint inexistente', () => {
