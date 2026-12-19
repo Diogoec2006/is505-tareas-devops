@@ -11,6 +11,7 @@ function Summary({ sprint, tasks, backlog, edit }) {
   const finished = pointsOf(done);
   const percentage = total ? Math.round(finished * 100 / total) : 0;
   const working = tasks.filter((task) => task.status === "doing").length;
+  const remaining = Math.max(0, total - finished);
   return (
     <section className="summary" aria-label="Progreso del sprint">
       <div className="goal">
@@ -22,7 +23,7 @@ function Summary({ sprint, tasks, backlog, edit }) {
       </div>
       <div className="metric">
         <span className="ring" role="img" aria-label={percentage + "% de puntos completados"} style={{ "--pct": percentage + "%" }}><b>{percentage}%</b></span>
-        <div><strong>{finished} / {total}</strong>Puntos completados</div>
+        <div><strong>{finished} / {total}</strong>Puntos completados · {remaining} restantes</div>
       </div>
       <div className="stats">
         <div><strong>{done.length} / {tasks.length}</strong>Terminadas</div>
@@ -195,7 +196,7 @@ function App() {
       <main className="wrap">
         {!editor && <Failure error={error} reload={reload}/>}
         <div className="line title">
-          <div><p className="eyebrow">Mi proyecto DevOps</p><h1>Tablero de equipo</h1></div>
+          <div><p className="eyebrow">IS505 · DevOps · Diogo Sánchez</p><h1>Tablero de sprints</h1></div>
           <div className="tools">
             {sprint && <select aria-label="Sprint activo" disabled={busy} value={sprintId} onChange={(e) => { selectSprint(e.target.value); reset(); }}>
               {sprints.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
